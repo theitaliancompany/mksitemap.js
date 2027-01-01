@@ -1,0 +1,110 @@
+{
+  "name":
+    "mksitemap.js",
+  "version":
+    "0.0.0",
+  "description":
+    "Makes a sitemap for target domain corresponding to an HTML files directory tree.",
+  "funding": {
+    "type":
+      "patreon",
+    "url":
+      "https://patreon.com/tallero"
+  },
+  "man":
+    "./man/mksitemap.1",
+  "files": [
+    "AUTHORS.rst",
+    "COPYING",
+    "README.md",
+    "bash",
+    "dist",
+    "eslint.config.mjs",
+    "fs-worker.webpack.config.cjs",
+    "serve.json",
+    "libmksitemap",
+    "libmksitemap.webpack.config.cjs",
+    "package.json",
+    "webpack.config.cjs"
+  ],
+  "keywords": [
+    "fur",
+    "ur",
+    "gur",
+    "lur",
+    "life",
+    "themartiancompany",
+    "dogeos"
+  ],
+  "homepage":
+    "https://mksitemap.humaninstrumentalityproject.org",
+  "bugs": {
+    "url":
+      "https://github.com/themartiancompany/lur/issues"
+  },
+  "repository": {
+    "type":
+      "git",
+    "url":
+      "git+https://github.com/themartiancompany/mksitemap.git"
+  },
+  "license":
+    "AGPL-3.0-or-later",
+  "author": {
+    "name":
+      "Pellegrino Prevete",
+    "email":
+      "pellegrinoprevete@gmail.com",
+    "url":
+      "https://github.com/tallero"
+  },
+  "devDependencies": {
+    "crash-js-webpack":
+      "^0.0.79",
+    "eslint":
+      "^10.9.0",
+    "globals":
+      "^17.3.0",
+    "@eslint/js":
+      "^10.0.1",
+    "safely-serve":
+      "^0.0.22",
+    "webpack":
+      "^5.109.2",
+    "webpack-cli":
+      "^7.2.2"
+  },
+  "dependencies": {
+    "libcrash-js":
+      "npm:crash-js@^1000000000000013.1000000000000001.1000000000000001"
+  },
+  "overrides": {
+    "lur":
+      "./bash/mksitemap"
+  },
+  "type":
+    "module",
+  "main":
+    "bash/mksitemap",
+  "bin":
+    { "lur":
+        "bash/mksitemap" },
+  "scripts": {
+    "build-fs-worker":
+      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details && cp 'fs-worker.js' 'dist/liblur' && cp 'fs-worker.js' 'dist/lur'",
+    "build-lib":
+      "npx webpack --mode 'production' --config 'liblur.webpack.config.cjs' --stats-error-details && cp 'liblur.js' 'dist/libmksitemap'",
+    "build-bin":
+      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details&& cp 'lur.js' 'dist/mksitemap'",
+    "build":
+      "npm run build-fs-worker && npm run build-lib && npm run build-bin",
+    "lint":
+      "npx eslint .",
+    "publish-npm":
+      "npm lint && npm run build && npm publish --access public",
+    "start":
+      "npx safely-serve 'dist/mksitemap'",
+    "test":
+      "echo \"Error: no test specified\" && exit 1"
+  }
+}
